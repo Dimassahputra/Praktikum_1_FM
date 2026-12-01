@@ -1,6 +1,8 @@
+
 // Tugas No 7
 
-import { Entity, ManyToOne, JoinColumn, PrimaryColumn,} from 'typeorm';
+import { Entity, ManyToOne, JoinColumn,PrimaryColumn, } from 'typeorm';
+import type { Relation } from 'typeorm';
 import { Book } from '../../books/entities/book-entity.js';
 import { Author } from '../../authors/entities/author.entity.js';
 
@@ -18,7 +20,7 @@ export class BookAuthor {
     { nullable: false },
   )
   @JoinColumn({ name: 'book_id' })
-  book: Book;
+  book: Relation<Book>;
 
   @ManyToOne(
     () => Author,
@@ -26,5 +28,5 @@ export class BookAuthor {
     { nullable: false },
   )
   @JoinColumn({ name: 'author_id' })
-  author: Author;
+  author: Relation<Author>;
 }

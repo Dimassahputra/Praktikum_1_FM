@@ -1,14 +1,7 @@
-
-import {
-  Column,
-  Entity,
-  JoinColumn,
-  ManyToOne,
-  PrimaryGeneratedColumn,
-} from 'typeorm';
-
+import { Column, Entity, JoinColumn, ManyToOne, PrimaryGeneratedColumn, } from 'typeorm';
 import { Order } from '../../orders/entities/order.entity.js';
 import { Book } from '../../books/entities/book-entity.js';
+import type { Relation } from 'typeorm';
 
 @Entity({ name: 'order_items' })
 export class OrderItem {
@@ -21,7 +14,7 @@ export class OrderItem {
     { nullable: false },
   )
   @JoinColumn({ name: 'order_id' })
-  order: Order;
+  order: Relation<Order>;
 
   @ManyToOne(
   () => Book,
@@ -29,7 +22,7 @@ export class OrderItem {
   { nullable: false },
 )
 @JoinColumn({ name: 'book_id' })
-book: Book;
+book: Relation<Book>;
 
   @Column({ type: 'int' })
   quantity: number;

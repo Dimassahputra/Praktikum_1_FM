@@ -1,8 +1,14 @@
 
 // Tugas No 11
 
-import { Column, Entity, JoinColumn, OneToOne, PrimaryGeneratedColumn, } from 'typeorm';
-
+import {
+  Column,
+  Entity,
+  JoinColumn,
+  OneToOne,
+  PrimaryGeneratedColumn,
+} from 'typeorm';
+import type { Relation } from 'typeorm';
 import { Order } from '../../orders/entities/order.entity.js';
 
 @Entity({ name: 'shipments' })
@@ -16,7 +22,7 @@ export class Shipment {
     { nullable: false },
   )
   @JoinColumn({ name: 'order_id' })
-  order: Order;
+  order: Relation<Order>;
 
   @Column({ type: 'varchar', length: 100 })
   courier: string;

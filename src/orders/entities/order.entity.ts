@@ -1,16 +1,10 @@
+
 // Tugas No 8
 
-import {
-  Column,
-  CreateDateColumn,
-  Entity,
-  JoinColumn,
-  ManyToOne,
-  OneToMany,
-  OneToOne,
-  PrimaryGeneratedColumn,
-  UpdateDateColumn,
-} from 'typeorm';
+import { Column, CreateDateColumn, Entity, JoinColumn, ManyToOne, OneToMany, OneToOne, PrimaryGeneratedColumn, UpdateDateColumn } from 'typeorm';
+
+import type { Relation } from 'typeorm';
+
 import { Customer } from '../../customers/entities/customer.entity.js';
 import { OrderItem } from '../../order_items/entities/order_item.entity.js';
 import { Payment } from '../../payments/entities/payment.entity.js';
@@ -21,9 +15,13 @@ export class Order {
   @PrimaryGeneratedColumn('uuid')
   id: string;
 
-  @ManyToOne(() => Customer, (customer) => customer.orders, { nullable: false })
+  @ManyToOne(
+    () => Customer,
+    (customer) => customer.orders,
+    { nullable: false },
+  )
   @JoinColumn({ name: 'customer_id' })
-  customer: Customer;
+  customer: Relation<Customer>;
 
   @Column({ name: 'order_number', type: 'varchar', length: 50, unique: true })
   orderNumber: string;
@@ -34,14 +32,23 @@ export class Order {
   @Column({ name: 'total_amount', type: 'decimal', precision: 12, scale: 2 })
   totalAmount: number;
 
-  @OneToMany(() => OrderItem, (orderItem) => orderItem.order)
-  orderItems: OrderItem[];
+  @OneToMany(
+    () => OrderItem,
+    (orderItem) => orderItem.order,
+  )
+  orderItems: Relation<OrderItem[]>;
 
-  @OneToOne(() => Payment, (payment) => payment.order)
-  payment: Payment;
+  @OneToOne(
+    () => Payment,
+    (payment) => payment.order,
+  )
+  payment: Relation<Payment>;
 
-  @OneToOne(() => Shipment, (shipment) => shipment.order)
-  shipment: Shipment;
+  @OneToOne(
+    () => Shipment,
+    (shipment) => shipment.order,
+  )
+  shipment: Relation<Shipment>;
 
   @CreateDateColumn({ name: 'created_at' })
   createdAt: Date;

@@ -1,23 +1,24 @@
 // Tugas No 8
 
-import { IsNotEmpty, IsString, IsUUID, MaxLength, IsNumber, Min, } from 'class-validator';
+import { Type } from 'class-transformer';
+import { ArrayMinSize, IsArray, IsInt, IsUUID, Min, ValidateNested, } from 'class-validator';
+
+export class OrderItemInputDto {
+  @IsUUID()
+  readonly bookId: string;
+
+  @IsInt()
+  @Min(1, { message: 'Jumlah pembelian minimal 1' })
+  readonly quantity: number;
+}
 
 export class CreateOrderDto {
   @IsUUID()
-  @IsNotEmpty({ message: 'ID pelanggan harus diisi' })
   readonly customerId: string;
 
-  @IsString()
-  @IsNotEmpty({ message: 'Nomor pesanan harus diisi' })
-  @MaxLength(50, { message: 'Nomor pesanan maksimal 50 karakter' })
-  readonly orderNumber: string;
-
-  @IsString()
-  @IsNotEmpty({ message: 'Status pesanan harus diisi' })
-  @MaxLength(30, { message: 'Status pesanan maksimal 30 karakter' })
-  readonly status: string;
-
-  @IsNumber()
-  @Min(0, { message: 'Total pembayaran tidak boleh negatif' })
-  readonly totalAmount: number;
+  @IsArray()
+  @ArrayMinSize(1, { message: 'Minimal satu buku harus dipesan' })
+  @ValidateNested({ each: true })
+  @Type(() => OrderItemInputDto)
+  readonly items: OrderItemInputDto[];
 }

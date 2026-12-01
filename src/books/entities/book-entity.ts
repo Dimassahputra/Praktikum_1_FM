@@ -5,6 +5,7 @@ import { Category } from '../../categories/entities/category.entity.js';
 import { Publisher } from '../../publishers/entities/publisher.entity.js';
 import { BookAuthor } from '../../book-authors/entities/book-author.entity.js';
 import { OrderItem } from '../../order_items/entities/order_item.entity.js';
+import type { Relation } from 'typeorm';
 
 @Entity({ name: 'books' })
 export class Book {

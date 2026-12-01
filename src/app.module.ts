@@ -1,4 +1,3 @@
-
 import { MiddlewareConsumer, Module, NestModule } from '@nestjs/common';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
@@ -13,7 +12,6 @@ import { ShipmentsModule } from './shipments/shipments.module.js';
 import { PaymentsModule } from './payments/payments.module.js';
 import { BookAuthorsModule } from './book-authors/book-authors.module.js';
 import { AuthorsModule } from './authors/authors.module.js';
-import { AuthorModule } from './author/author.module.js';
 import { ProductModule } from './product/product.module.js';
 import { OrdersModule } from './orders/orders.module.js';
 import { OrderItemsModule } from './order_items/order_items.module.js';
@@ -21,7 +19,6 @@ import { CustomersModule } from './customers/customers.module.js';
 import { CustomerAddressesModule } from './customer_addresses/customer_addresses.module.js';
 import { CategoriesModule } from './categories/categories.module.js';
 import { PublishersModule } from './publishers/publishers.module.js';
-import { UsersModule } from './users/users.module.js';
 
 @Module({
   imports: [
@@ -58,7 +55,6 @@ import { UsersModule } from './users/users.module.js';
     BooksModule,
     AuthModule,
     UsersModule,
-    AuthorModule,
     ProductModule,
     OrdersModule,
     OrderItemsModule,

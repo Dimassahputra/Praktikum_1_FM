@@ -1,6 +1,7 @@
 // Tugas NO 1
 
 import { Column, CreateDateColumn, DeleteDateColumn, Entity, OneToMany, PrimaryGeneratedColumn, UpdateDateColumn, } from 'typeorm';
+import type { Relation } from 'typeorm';
 import { CustomerAddress } from '../../customer_addresses/entities/customer_address.entity.js';
 import { Order } from '../../orders/entities/order.entity.js';
 
@@ -31,7 +32,7 @@ export class Customer {
     () => CustomerAddress,
     (customerAddress) => customerAddress.customer,
   )
-  customerAddresses: CustomerAddress[];
+  customerAddresses: Relation<CustomerAddress[]>;
 
   @OneToMany(
     () => Order,

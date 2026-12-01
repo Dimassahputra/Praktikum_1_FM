@@ -2,15 +2,16 @@
 
 import { Column, CreateDateColumn, Entity, JoinColumn, ManyToOne, PrimaryGeneratedColumn, UpdateDateColumn, } from 'typeorm';
 import { Customer } from '../../customers/entities/customer.entity.js';
+import type { Relation } from 'typeorm';  
 
 @Entity({ name: 'customer_addresses' })
 export class CustomerAddress {
-  [x: string]: any;
   @PrimaryGeneratedColumn('uuid')
   id: string;
 
-@ManyToOne(() => Customer,{ nullable: false },)
-@JoinColumn({ name: 'customer_id' })
+  @ManyToOne(() => Customer, (customer) => customer.customerAddresses, { nullable: false })
+  @JoinColumn({ name: 'customer_id' })
+  customer: Relation<Customer>;
 
   @Column({ name: 'customer_id', type: 'uuid' })
   customerId: string;

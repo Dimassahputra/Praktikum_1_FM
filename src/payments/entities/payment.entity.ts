@@ -1,6 +1,16 @@
+
 // Tugas No 10
 
-import { Column, CreateDateColumn, Entity, JoinColumn, OneToOne, PrimaryGeneratedColumn, } from 'typeorm';
+import {
+  Column,
+  CreateDateColumn,
+  Entity,
+  JoinColumn,
+  OneToOne,
+  PrimaryGeneratedColumn,
+} from 'typeorm';
+
+import type { Relation } from 'typeorm';
 
 import { Order } from '../../orders/entities/order.entity.js';
 
@@ -9,13 +19,13 @@ export class Payment {
   @PrimaryGeneratedColumn('uuid')
   id: string;
 
- @OneToOne(
-  () => Order,
-  (order) => order.payment,
-  { nullable: false },
-)
-@JoinColumn({ name: 'order_id' })
-order: Order;
+  @OneToOne(
+    () => Order,
+    (order) => order.payment,
+    { nullable: false },
+  )
+  @JoinColumn({ name: 'order_id' })
+  order: Relation<Order>;
 
   @Column({ name: 'payment_method', type: 'varchar', length: 50 })
   paymentMethod: string;
